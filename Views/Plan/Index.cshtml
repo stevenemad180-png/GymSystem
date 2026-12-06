@@ -6,7 +6,25 @@
 }
 
 <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
+@{
+    var successMessage = TempData["SuccessMessage"] as string;
+    var errorMessage = TempData["ErrorMessage"] as string;
+}
 
+<div class="toasts" role="status" aria-live="polite">
+
+    
+    
+    @if (successMessage != null)
+    {
+        <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@successMessage</span><button type="button" aria-label="Close">&times;</button></div>
+    }
+
+    @if (errorMessage != null)
+    {
+        <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@errorMessage</span><button type="button" aria-label="Close">&times;</button></div>
+    }
+</div>
 <main class="content">
 
     <div class="page-head">
@@ -92,42 +110,49 @@
                             </a>
 
                             <!-- BACKEND: Deactivate Plan -->
+                            @if(plan.IsActive)                        
+                            {
+                                <form asp-action="ToggleStatus"
+                                asp-route-id="@plan.Id"
+                                method="post"
+                                style="flex:1;display:flex"
+                                data-confirm="Deactivate Basic Monthly? It won't be available for new memberships.">
 
-                            <form action="#"
-                                  method="post"
-                                  style="flex:1;display:flex"
-                                  data-confirm="Deactivate Basic Monthly? It won't be available for new memberships.">
+                                    <button type="submit"
+                                    class="btn-r btn-soft-danger btn-sm-r"
+                                    style="flex:1">
 
-                                <button type="submit"
-                                        class="btn-r btn-soft-danger btn-sm-r"
-                                        style="flex:1">
+                                        <i class="bi bi-pause-circle"></i>
+                                        Deactivate
 
-                                    <i class="bi bi-pause-circle"></i>
-                                    Deactivate
+                                    </button>
 
-                                </button>
-
-                            </form>
+                                </form>
+                            }
                         }
                         else
                         {
                             <!-- BACKEND: Activate Plan -->
+                            @if (!plan.IsActive)
+                            {
 
-                            <form action="#"
-                                  method="post"
-                                  style="flex:1;display:flex"
-                                  data-confirm="Activate Basic Monthly? It will be available for new memberships.">
+                                <form asp-action="ToggleStatus"
+                                      asp-route-id="@plan.Id"
+                                method="post"
+                                style="flex:1;display:flex"
+                                data-confirm="Activate Basic Monthly? It will be available for new memberships.">
 
-                                <button type="submit"
-                                        class="btn-r btn-soft-ok btn-sm-r"
-                                        style="flex:1">
+                                    <button type="submit"
+                                    class="btn-r btn-soft-ok btn-sm-r"
+                                    style="flex:1">
 
-                                    <i class="bi bi-play-circle"></i>
-                                    Activate
+                                        <i class="bi bi-play-circle"></i>
+                                        Activate
 
-                                </button>
+                                    </button>
 
-                            </form>
+                                </form>
+                            }
                         }
 
                     </div>

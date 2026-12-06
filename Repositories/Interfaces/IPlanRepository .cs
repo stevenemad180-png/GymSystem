@@ -7,6 +7,6 @@ namespace gym.Repositories.Interfaces
         Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct=default);
 
         Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct=default);
-        Task<int> updateAsync(CancellationToken ct = default);
+        Task<bool> updateAsync(CancellationToken ct = default);
     }
 }

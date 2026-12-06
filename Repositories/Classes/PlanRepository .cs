@@ -23,17 +23,19 @@ namespace gym.Repositories.Classes
             return await context1.plans.FindAsync([id], cancellationToken: ct);
         }
 
-        public async Task<int> updateAsync(CancellationToken ct = default)
+        public async Task<bool> updateAsync(CancellationToken ct = default)
         {
             try
             {
-                return await context1.SaveChangesAsync(ct);
+                return await context1.SaveChangesAsync(ct) > 0;
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
-                return 0;
+                return false;
             }
         }
+
+        
     }
 }

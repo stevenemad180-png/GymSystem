@@ -6,11 +6,11 @@ using System.Linq.Expressions;
 
 namespace gym.Repositories.Classes
 {
-    public class MemberShioRepository : IMemberShipRepository
+    public class MemberShipRepository : IMemberShipRepository
     {
         private readonly GymdbContext gymdb;
 
-        public MemberShioRepository(GymdbContext gymdb )
+        public MemberShipRepository(GymdbContext gymdb )
         {
             this.gymdb = gymdb;
         }
