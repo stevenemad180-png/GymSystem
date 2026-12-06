@@ -1,5 +1,7 @@
-﻿using gym.Servies.classes;
+﻿using gym.Models.config;
+using gym.Servies.classes;
 using gym.Servies.interfaces;
+using gym.ViewModels.Member;
 using Microsoft.AspNetCore.Mvc;
 
 namespace gym.Controllers
@@ -28,6 +30,41 @@ namespace gym.Controllers
                 return NotFound();
             }
             return View(member);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel member)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(member);
+            }
+            var result = await memberServices.AddMemberAsync(member);
+            if (!result)
+            {
+                TempData["ErrorMessage"] = "Failed to create member.";
+                return View(member);
+            }
+            TempData["SuccessMessage"] = "Member created successfully.";
+            return RedirectToAction(nameof(Index));
+        }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct=default!)
+        {
+            var member = await memberServices.GetMemberToUpdateAsync(id, ct);
+            if(member==null)
+            {
+                TempData["ErrorMessage"] = "Failed to update member.";
+                return View(member);
+            }
+            return View(member);
+
+
         }
     }
 }

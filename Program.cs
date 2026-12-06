@@ -1,4 +1,5 @@
 using gym.Models.config;
+using gym.profiles;
 using gym.Repositories.Classes;
 using gym.Repositories.Interfaces;
 using gym.Servies.classes;
@@ -18,6 +19,8 @@ namespace gym
             builder.Services.AddScoped<ImemberRepository, MemberRepository>();
             builder.Services.AddScoped<IplanServies, PlanServies>();
             builder.Services.AddScoped<IMemberServiecs, MemberServices>();
+            builder.Services.AddAutoMapper(o => o.AddProfile<MappingProfile>());
+       
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
