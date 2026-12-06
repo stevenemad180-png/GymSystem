@@ -69,8 +69,9 @@ namespace gym.Servies.classes
             plandb.Price = plan.Price;
             plandb.Description = plan.Description;
             plandb.DurationDays = plan.DurationDays;
-            plandb.UpdatedAt = DateOnly.MaxValue;
-
+            plandb.UpdatedAt = DateOnly.FromDateTime(
+                DateTime.UtcNow
+            );
             var result =
                  await planrepo.updateAsync(ct);
             if (result  is true) return true;

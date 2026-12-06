@@ -6,6 +6,12 @@ namespace gym.ViewModels.Plan
     public class EditPlanModel
     {
         [Display(Name = "Price(EGP)")]
+        [Range(
+    typeof(decimal),
+    "0.01",
+    "999999",
+    ErrorMessage = "Price must be greater than zero"
+)]
         public decimal Price { get; set; }
 
         [Required(ErrorMessage = "Name is required")]

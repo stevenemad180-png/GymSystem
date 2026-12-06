@@ -22,8 +22,8 @@ namespace gym.Models.config
 
             builder.ToTable(x =>
             {
-                x.HasCheckConstraint("valid email", "Email Like'_%@%.com'");
-                x.HasCheckConstraint("valid phone", "Len(phone)=11 And phone Like'010%' or phone Like'011%'or phone Like'012%' or phone Like'015%' ");
+                x.HasCheckConstraint("valid email", "Email LIKE '_%@%.com'");
+                x.HasCheckConstraint("valid phone", "LEN(Phone) = 11 AND (    Phone LIKE '010%'   OR Phone LIKE '011%'   OR Phone LIKE '012%'   OR Phone LIKE '015%') ");
 
             }
 

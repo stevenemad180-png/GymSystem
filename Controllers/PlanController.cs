@@ -65,7 +65,7 @@ namespace gym.Controllers
 
 
         }
-
+        [HttpPost]
         public async Task<IActionResult> ToggleStatus(int Id,CancellationToken ct = default)
         {
             var result = await planservies.TogglePlanStatusAsync(Id, ct);
