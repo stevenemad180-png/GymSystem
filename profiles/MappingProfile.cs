@@ -42,6 +42,17 @@ namespace gym.profiles
                     opt => opt.MapFrom(s => s.Address.Street))
                 .ForMember(d => d.City,
                     opt => opt.MapFrom(s => s.Address.City));
+
+
+
+            CreateMap<MemberToUpdateViewModel, Member>()
+                .ForMember(d => d.Name, opt => opt.Ignore())
+                .ForPath(d => d.Address.BuildingNumber,
+                    opt => opt.MapFrom(s => s.BuildingNumber))
+                .ForPath(d => d.Address.City,
+                    opt => opt.MapFrom(s => s.City))
+                .ForPath(d => d.Address.Street,
+                    opt => opt.MapFrom(s => s.Street));
         }
     }
 }

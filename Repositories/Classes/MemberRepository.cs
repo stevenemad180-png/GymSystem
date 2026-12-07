@@ -59,5 +59,11 @@ namespace gym.Repositories.Classes
         {
             return await gymdbContext.members.FirstOrDefaultAsync(exp, ct);
         }
+
+        public async Task<bool> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+        gymdbContext.Remove(member);
+            return await updateAsync(ct);
+        }
     }
 }

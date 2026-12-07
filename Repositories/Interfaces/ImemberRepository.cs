@@ -13,5 +13,7 @@ namespace gym.Repositories.Interfaces
        public Task<bool> checkphoneoremil(Expression<Func<Member, bool>> exp,CancellationToken ct = default);
 
         Task<Member?> GetFirttOrDefault(Expression<Func<Member, bool>> exp, CancellationToken ct = default);
+        Task<bool> DeleteAsync(Member member, CancellationToken ct = default);
+
     }
 }

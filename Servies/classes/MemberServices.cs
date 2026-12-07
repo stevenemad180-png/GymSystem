@@ -11,11 +11,13 @@ namespace gym.Servies.classes
     {
         private readonly ImemberRepository _memberRepository;
         private readonly IMapper _mapper;
+        private readonly IMemberShipRepository _memberShipRepository;
 
-        public MemberServices(ImemberRepository memberRepository, IMapper mapper)
+        public MemberServices(ImemberRepository memberRepository, IMapper mapper,IMemberShipRepository memberShipRepository)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
+            _memberShipRepository = memberShipRepository;
         }
 
         public async Task<bool> AddMemberAsync(CreateMemberViewModel newmember, CancellationToken ct = default)
@@ -28,6 +30,28 @@ namespace gym.Servies.classes
 
             var newMember = _mapper.Map<Member>(newmember);
             return await _memberRepository.AddMemberAsync(newMember, ct);
+        }
+
+        public async Task<bool> DeleteMemberAsync(
+     int id,
+     CancellationToken ct = default)
+        {
+            var memberToDelete =
+                await _memberRepository.GetFirttOrDefault(
+                    m => m.Id == id, ct);
+
+            if (memberToDelete == null)
+                return false;
+
+            var memberShip =
+                await _memberShipRepository.AnyAsync(
+                    m => m.MemberId == id, ct);
+
+            if (memberShip)
+                return false;
+
+            return await _memberRepository.DeleteAsync(
+                memberToDelete, ct);
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(
@@ -68,6 +92,36 @@ namespace gym.Servies.classes
             if (UpdatedMember == null) return null;
             var memberToUpdate = _mapper.Map<MemberToUpdateViewModel>(UpdatedMember);
             return memberToUpdate;
+        }
+
+        public async Task<bool> UpdateMemberAsync(
+            int id,
+            MemberToUpdateViewModel upmember,
+            CancellationToken ct = default)
+        {
+            // Check if member exists
+            var existingMember =
+                await _memberRepository.GetFirttOrDefault(
+                    m => m.Id == id, ct);
+
+            if (existingMember == null)
+                return false;
+
+            // Check duplicate email
+            if (await _memberRepository.checkphoneoremil(
+                m => m.Email == upmember.Email && m.Id != id, ct))
+                return false;
+
+            // Check duplicate phone
+            if (await _memberRepository.checkphoneoremil(
+                m => m.Phone == upmember.Phone && m.Id != id, ct))
+                return false;
+
+            // Map ViewModel into existing Entity
+            _mapper.Map(upmember, existingMember);
+
+            // Save changes once
+            return await _memberRepository.updateAsync(ct);
         }
     }
 }

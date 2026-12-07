@@ -10,5 +10,6 @@ namespace gym.Servies.interfaces
         Task<bool> TogglePlanStatusAsync(int id, CancellationToken ct = default);
 
 
+
     }
 }

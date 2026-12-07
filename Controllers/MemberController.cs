@@ -66,5 +66,52 @@ namespace gym.Controllers
 
 
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(
+    int id,
+    MemberToUpdateViewModel upmember,
+    CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+                return View(upmember);
+
+            var result = await memberServices.UpdateMemberAsync(id, upmember, ct);
+
+            if (!result)
+            {
+                ModelState.AddModelError("", "Failed to update member.");
+                return View(upmember);
+            }
+
+            TempData["SuccessMessage"] = "Member updated successfully.";
+
+            return RedirectToAction(nameof(Index));
+        
+    }
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        {
+            var member = await memberServices.GetMemberByIdAsync(id, ct);
+            if (member == null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct = default)
+        {
+            var result = await memberServices.DeleteMemberAsync(id, ct);
+            if (!result)
+            {
+                TempData["ErrorMessage"] = "Failed to delete member.";
+                return RedirectToAction(nameof(Index));
+            }
+            TempData["SuccessMessage"] = "Member deleted successfully.";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
